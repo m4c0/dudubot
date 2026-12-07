@@ -6,10 +6,12 @@ void log_v(const char * msg, va_list args) {
 }
 
 void wrt_log_cont(const char * str) {
+  if (wrt_rsn != wrt_rst_output) fprintf(stdout, "\n======== ASSISTANT:\n");
   fprintf(stdout, "%s", str);
   fflush(stdout);
 }
 void wrt_log_reas(const char * str) {
+  if (wrt_rsn != wrt_rst_reasoning) fprintf(stderr, "\n======== THINKING:\n");
   fprintf(stderr, "%s", str);
   fflush(stderr);
 }

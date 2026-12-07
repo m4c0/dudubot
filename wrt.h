@@ -19,10 +19,10 @@ void wrt_log_cont(const char * str);
 void wrt_log_reas(const char * str);
 
 enum {
-  rsn_start,
-  rsn_reasoning,
-  rsn_output,
-} rsn = rsn_start;
+  wrt_rst_start,
+  wrt_rst_reasoning,
+  wrt_rst_output,
+} wrt_rsn = wrt_rst_start;
 static void process_json() {
   struct json_object_s * obj = jsn_parse_object(json_buf, json_ptr - json_buf);
   assert(obj && "Root value should be an object");
@@ -36,7 +36,7 @@ static void process_json() {
   const char * str = jsn_str(jsn_find_element(obj, "finish_reason"));
   if (str) {
     wrt_msg->fini = strdup(str);
-    (rsn == rsn_output ? wrt_log_cont : wrt_log_reas)("\n");
+    (wrt_rsn == wrt_rst_output ? wrt_log_cont : wrt_log_reas)("\n");
     return;
   }
  
@@ -69,23 +69,17 @@ static void process_json() {
 
   str = jsn_str(jsn_find_element(obj, "reasoning_content"));
   if (str) {
-    if (rsn != rsn_reasoning) {
-      wrt_log_reas("\n======== THINKING:\n");
-      rsn = rsn_reasoning;
-    }
     wrt_log_reas(str);
     str_bld_cat(&wrt_reas, str);
+    wrt_rsn = wrt_rst_reasoning;
     return;
   }
 
   str = jsn_str(jsn_find_element(obj, "content"));
   if (str) {
-    if (rsn != rsn_output) {
-      wrt_log_cont("\n======== ASSISTANT:\n");
-      rsn = rsn_output;
-    }
     wrt_log_cont(str);
     str_bld_cat(&wrt_cont, str);
+    wrt_rsn = wrt_rst_output;
     return;
   }
 }

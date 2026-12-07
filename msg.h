@@ -135,12 +135,7 @@ int msg_load_file(FILE * f) {
       str_bld_t * str = NULL;
       if (m->cont) str_bld_cat(&str, m->cont);
 
-      FILE * ff = fopen(buf + 5, "rb");
-      if (!ff) return (fprintf(stderr, "invalid file: %s\n", buf + 5), 1);
-      while (fgets(buf, sizeof(msg_buf), ff)) {
-        str_bld_cat(&str, buf);
-      }
-      fclose(ff);
+      if (!str_bld_slurp(&str, buf + 5)) return 1;
 
       m->cont = str_bld_flush(&str); 
       continue;

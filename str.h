@@ -1,6 +1,7 @@
 #ifndef STR_H
 #define STR_H
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -48,6 +49,18 @@ char * str_bld_flush(str_bld_t ** t) {
 
   *t = NULL;
   return str;
+}
+
+int str_bld_slurp(str_bld_t ** t, const char * file) {
+  static char buf[10240] = {0};
+
+  FILE * ff = fopen(file, "rb");
+  if (!ff) return (fprintf(stderr, "invalid file: %s\n", file), 1);
+  while (fgets(buf, sizeof(buf), ff)) {
+    str_bld_cat(t, buf);
+  }
+  fclose(ff);
+  return 0;
 }
 
 #endif

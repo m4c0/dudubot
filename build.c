@@ -64,6 +64,7 @@ static int run(char ** args) {
 
 int main() {
   APP("dudubot");
+  APP("dudubot-codedoc");
   APP("dudubot-vim");
   APP("test-tool");
 

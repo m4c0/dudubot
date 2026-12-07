@@ -20,7 +20,39 @@ int main(int argc, char ** argv) {
   str_bld_t * str = NULL;
   if (str_bld_slurp(&str, argv[1])) return 1;
 
-  msg_load("chats/code-docs.chat");
+  char buffer[PATH_MAX];
+  str_bld_t * chat = NULL;
+
+#if _WIN32
+  DWORD len = GetModuleFileNameA(NULL, buffer, PATH_MAX);
+  if (len > 0 && len < MAX_PATH) {
+    for (int i = 0; i < len; i++) if (buffer[i] == '\\') buffer[i] = '/';
+    str_bld_cat(&chat, buffer);
+  }
+#elif __APPLE__
+  char tmp_path[PATH_MAX];
+  if (_NSGetExecutablePath(tmp_path, PATH_MAX) == 0) {
+    if (realpath(tmp_path, buffer)) {
+      str_bld_cat(&chat, buffer);
+    }
+  }
+#else
+  ssize_t len = readlink("/proc/self/exe", buffer, PATH_MAX);
+  if (len > 0 && len < MAX_PATH) {
+    buffer[len] = 0;
+    str_bld_cat(&chat, buffer);
+  }
+#endif
+  if (!chat) return log_error("Failed to get executable path");
+
+  char * p = strrchr(chat->str, '/');
+  if (p) {
+    *p = 0;
+    chat->len = p - chat->str;
+  }
+  str_bld_cat(&chat, "/chats/code-docs.chat");
+
+  msg_load(str_bld_flush(&chat));
 
   msg_t * m = msg_alloc();
   m->role = strdup("user");

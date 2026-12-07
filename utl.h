@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <time.h>
 
 wchar_t * utl_mbstowcs(const char * str) {
   int len = strlen(str);
@@ -47,6 +48,20 @@ const char * utl_safe_to_read(const char * path) {
   if (st.st_mode & S_IFDIR) return "This is a directory.";
 
   return NULL;
+}
+
+char * utl_tmp_filename(void) {
+  char * name = malloc(PATH_MAX + 1);
+
+#ifdef _WIN32
+  char * tmp = getenv("TEMP");
+#else
+  char * tmp = getenv("TMPDIR");
+  if (!tmp) tmp = "/tmp";
+#endif
+
+  snprintf(name, PATH_MAX, "%s/dudubot-%lld.chat", tmp, (long long)time(NULL));
+  return name;
 }
 
 #endif

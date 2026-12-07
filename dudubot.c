@@ -1,7 +1,5 @@
 #include "cht.h"
 
-#include <time.h>
-
 void log_v(const char * msg, va_list args) {
   vfprintf(stderr, msg, args);
   fprintf(stderr, "\n");
@@ -66,7 +64,7 @@ static int end() {
   return 0;
 }
 
-static char session[PATH_MAX];
+static char * session;
 void print_session(void) {
   fprintf(stderr, "\nsession saved at: %s\n", session);
 }
@@ -85,14 +83,7 @@ int main(int argc, char ** argv) {
     else if (msg_load(argv[i])) return 1;
   }
 
-#ifdef _WIN32
-  char * tmp = getenv("TEMP");
-#else
-  char * tmp = getenv("TMPDIR");
-  if (!tmp) tmp = "/tmp";
-#endif
-
-  snprintf(session, PATH_MAX, "%s/dudubot-%lld.chat", tmp, (long long)time(NULL));
+  session = utl_tmp_filename();
   fprintf(stderr, "session: %s\n", session);
   atexit(print_session);
   do {

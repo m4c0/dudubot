@@ -104,7 +104,9 @@ static int apply_replacements(line_t * src) {
   line_t * node = NULL;
   char * resp_str = str_bld_flush(&resp);
   for (line_t * n = break_lines(resp_str); n; n = n->next) {
-    if (0 == strncmp(n->str, "///", 3)) {
+    char * p = n->str;
+    while (*p && *p == ' ') p++;
+    if (0 == strncmp(p, "///", 3)) {
       if (str) str_bld_cat(&str, "\n");
       str_bld_cat(&str, n->str);
       continue;

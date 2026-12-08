@@ -1,5 +1,6 @@
 build
 dudubot
+dudubot-codedoc
 dudubot-vim
 test-tool
 *.a

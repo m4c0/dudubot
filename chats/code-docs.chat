@@ -29,9 +29,20 @@ cont
   /// - Newlines: Reset X to the initial starting position and advance Y.
   /// - Spaces: Advance the pen without invoking the line callback.
 
-  ### Output Format
-  - Output the complete, updated source file from start to finish.
-  - Your response must contain ONLY the raw source code.
-  - Do NOT include conversational text, explanations, summaries, or markdown code fences (like ```c).
+  ### Input & Output Format
+  - The input file is prefixed with line numbers (`<line_number> | <content>`).
+  - Do NOT output the entire file. Output ONLY the `///` comment blocks that require updates.
+  - Your response must contain ONLY `REPLACE` headers, replacement `///` lines, and a single final `END` line. Do NOT include conversational text, explanations, summaries, or markdown code fences (like ```).
+  - For each updated block, output `REPLACE <start>-<end>` using the exact original line numbers of that `///` block, followed by the replacement `///` lines (without line number prefixes). Finish the entire response with a single `END` line:
+
+  REPLACE 42-44
+  /// Updated comment text wrapped at 78 columns.
+  REPLACE 50-53
+  /// Another updated block.
+  END
+
+  - If no `///` comments need changes, output only:
+
+  END
 .
 

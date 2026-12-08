@@ -18,14 +18,9 @@ void wrt_log_reas(const char * str) {
 int main(int argc, char ** argv) {
   if (argc != 2) return log_error("Expected usage: %s <file-to-document>", argv[0]);
 
-  str_bld_t * str = NULL;
-  if (str_bld_slurp(&str, argv[1])) return 1;
-  char * file = str_bld_flush(&str);
-
   if (msg_load_p("code-docs.chat")) return 1;
 
-  lin_t * src = lin_break(file);
-
+  lin_t * src = lin_from_file(argv[1]);
   lin_to_msg(src, argv[1]);
 
   cht_loop(utl_tmp_filename());

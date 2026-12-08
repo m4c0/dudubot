@@ -1,6 +1,9 @@
 #ifndef LIN_H
 #define LIN_H
 
+#include "msg.h"
+#include "str.h"
+
 typedef struct lin_s {
   int n;
   const char * str;
@@ -35,6 +38,14 @@ lin_t * lin_break(char * str) {
   if (*cur) lin_append(&head, &tail, line++, cur);
 
   return head;
+}
+
+lin_t * lin_from_file(const char * fname) {
+  str_bld_t * str = NULL;
+  if (str_bld_slurp(&str, fname)) return NULL;
+
+  char * src = str_bld_flush(&str);
+  return lin_break(src);
 }
 
 void lin_to_msg(lin_t * lines, const char * fname) {

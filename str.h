@@ -1,3 +1,6 @@
+/// String builder helpers that accumulate strings in a linked list, flush
+/// them into a newly allocated buffer, and append file contents.
+
 #ifndef STR_H
 #define STR_H
 
@@ -11,6 +14,8 @@ typedef struct str_bld_s {
   struct str_bld_s * next;
 } str_bld_t;
 
+/// Appends a copy of `str` to the linked-list builder, creating the first
+/// node when `*t` is NULL.
 void str_bld_cat(str_bld_t ** t, const char * str) {
   if (!*t) {
     *t = calloc(sizeof(str_bld_t), 1);
@@ -26,6 +31,10 @@ void str_bld_cat(str_bld_t ** t, const char * str) {
   it->next->str = strdup(str);
   it->next->len = strlen(str);
 }
+
+/// Concatenates all stored strings in order into a newly allocated,
+/// NUL-terminated string. Frees every node and resets `*t` to NULL; returns
+/// NULL when the builder is empty. The caller owns the returned buffer.
 char * str_bld_flush(str_bld_t ** t) {
   if (!*t) return NULL;
 
@@ -51,6 +60,9 @@ char * str_bld_flush(str_bld_t ** t) {
   return str;
 }
 
+/// Appends data from `file` in `fgets` chunks using a static 10 KiB buffer.
+/// Returns 0 on success or 1 if the file cannot be opened, printing an error
+/// to stderr.
 int str_bld_slurp(str_bld_t ** t, const char * file) {
   static char buf[10240] = {0};
 

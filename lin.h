@@ -22,6 +22,8 @@ static void lin_append(lin_t ** h, lin_t ** t, int n, const char * str) {
   if (!*h) *h = l;
 }
 
+/// Splits `str` in place at newline characters and returns a linked list of
+/// numbered line copies; a trailing newline does not add an empty final line.
 lin_t * lin_break(char * str) {
   lin_t * head = NULL;
   lin_t * tail = NULL;
@@ -40,6 +42,8 @@ lin_t * lin_break(char * str) {
   return head;
 }
 
+/// Reads `fname` into a string builder and returns its lines via
+/// `lin_break`, or NULL if the file cannot be read.
 lin_t * lin_from_file(const char * fname) {
   str_bld_t * str = NULL;
   if (str_bld_slurp(&str, fname)) return NULL;
@@ -48,6 +52,9 @@ lin_t * lin_from_file(const char * fname) {
   return lin_break(src);
 }
 
+/// Formats `lines` into a `user` message, optionally prefixed by a
+/// `Filename: <fname>` header, with each line rendered as `N | text`.
+/// The allocated message is not returned.
 void lin_to_msg(lin_t * lines, const char * fname) {
   str_bld_t * str = NULL;
 
@@ -70,6 +77,16 @@ void lin_to_msg(lin_t * lines, const char * fname) {
   m->cont = str_bld_flush(&str);
 }
 
+/// Applies documentation replacements from `resp` to `src` by parsing
+/// `REPLACE <from>-<to>` ranges and their following `///` blocks.
+///
+/// - Lines starting with `///` (after leading spaces) are collected and
+///   assigned to the start node of the preceding replacement range.
+/// - `REPLACE <from>-<to>` finds the range, keeps the `from` node, and
+///   unlinks the following lines through `to`, leaking them.
+/// - A pending block is flushed when another `REPLACE` or `END` is seen;
+///   `END` stops processing at that point.
+/// - Returns 0 on success or a logged error for invalid ranges or syntax.
 int lin_apply_replaces(lin_t * src, char * resp) {
   str_bld_t * str = NULL;
   lin_t * node = NULL;
@@ -98,6 +115,7 @@ int lin_apply_replaces(lin_t * src, char * resp) {
     for (end = node; end; end = end->next) if (end->n == to) break;
     if (!end) return log_error("LLM returned invalid end of range: %s", n->str);
 
+    // TODO: dealloc from node->next to end
     node->next = end->next; // Let it leak
   }
 

@@ -2,6 +2,7 @@
 #define CHT_H
 
 #include "crl.h"
+#include "lin.h"
 
 static inline int cht_loop(const char * session) {
   rdr_reset();

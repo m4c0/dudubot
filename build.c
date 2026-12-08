@@ -68,6 +68,7 @@ int main() {
 
   APP("dudubot");
   APP("dudubot-codedoc");
+  APP("dudubot-codereview");
   APP("dudubot-vim");
   APP("test-tool");
 

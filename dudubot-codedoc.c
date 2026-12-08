@@ -1,5 +1,4 @@
 #include "cht.h"
-#include "lin.h"
 
 static str_bld_t * resp = NULL;
 

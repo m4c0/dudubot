@@ -34,9 +34,3 @@ cont
   No issues found.
   ```
 .
-
-role user
-cont
-  Filename: str.h
-.
-file str.h

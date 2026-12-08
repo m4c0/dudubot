@@ -52,9 +52,27 @@ lin_t * lin_from_file(const char * fname) {
   return lin_break(src);
 }
 
-/// Formats `lines` into a `user` message, optionally prefixed by a
-/// `Filename: <fname>` header, with each line rendered as `N | text`.
-/// The allocated message is not returned.
+/// Merges `lines` into a newly allocated string, formatting each entry as
+/// `<N> | <text>` followed by a newline.
+char * lin_merge(lin_t * lines) {
+  str_bld_t * str = NULL;
+
+  for (lin_t * n = lines; n; n = n->next) {
+    char buf[128];
+    snprintf(buf, sizeof(buf), "%d | ", n->n);
+    str_bld_cat(&str, buf);
+    str_bld_cat(&str, n->str);
+    str_bld_cat(&str, "\n");
+  }
+
+  return str_bld_flush(&str);
+}
+
+/// Formats `lines` into a `user` message, optionally prefixed with a
+/// `Filename: <fname>` header.
+///
+/// - Each line is rendered as `N | text` followed by a newline.
+/// - The allocated message is not returned.
 void lin_to_msg(lin_t * lines, const char * fname) {
   str_bld_t * str = NULL;
 
@@ -64,13 +82,7 @@ void lin_to_msg(lin_t * lines, const char * fname) {
     str_bld_cat(&str, "\n");
   }
 
-  for (lin_t * n = lines; n; n = n->next) {
-    char buf[128];
-    snprintf(buf, sizeof(buf), "%d | ", n->n);
-    str_bld_cat(&str, buf);
-    str_bld_cat(&str, n->str);
-    str_bld_cat(&str, "\n");
-  }
+  str_bld_cat(&str, lin_merge(lines));
 
   msg_t * m = msg_alloc();
   m->role = strdup("user");

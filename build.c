@@ -67,6 +67,7 @@ int main() {
   RUN("clang", "-Wall", "-x", "c-header", "-g", TOOL_CFLAGS, "-o", "tll_impl.pch", "tll_impl.h");
 
   APP("dudubot");
+  APP("dudubot-agentbuilder");
   APP("dudubot-codedoc");
   APP("dudubot-codereview");
   APP("dudubot-vim");

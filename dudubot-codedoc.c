@@ -14,12 +14,7 @@ void wrt_log_reas(const char * str) {
   fflush(stderr);
 }
 
-int main(int argc, char ** argv) {
-  if (argc != 2) return log_error("Expected usage: %s <file-to-document>", argv[0]);
-
-  str_bld_t * str = NULL;
-  if (str_bld_slurp(&str, argv[1])) return 1;
-
+static int load_system_prompt(void) {
   char buffer[PATH_MAX];
   str_bld_t * chat = NULL;
 
@@ -53,6 +48,16 @@ int main(int argc, char ** argv) {
   str_bld_cat(&chat, "/chats/code-docs.chat");
 
   msg_load(str_bld_flush(&chat));
+  return 0;
+}
+
+int main(int argc, char ** argv) {
+  if (argc != 2) return log_error("Expected usage: %s <file-to-document>", argv[0]);
+
+  str_bld_t * str = NULL;
+  if (str_bld_slurp(&str, argv[1])) return 1;
+
+  if (load_system_prompt()) return 1;
 
   msg_t * m = msg_alloc();
   m->role = strdup("user");

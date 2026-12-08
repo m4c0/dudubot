@@ -122,4 +122,14 @@ int lin_apply_replaces(lin_t * src, char * resp) {
   return 0;
 }
 
+/// Writes each line in `src` to `fname`, followed by a newline, returning 0
+/// on success or a logged error if the file cannot be opened.
+int lin_to_file(lin_t * src, const char * fname) {
+  FILE * f = fopen(fname, "wb");
+  if (!f) return log_error("Failed to open file for writing: %s", fname);
+  for (lin_t * n = src; n; n = n->next) fprintf(f, "%s\n", n->str);
+  fclose(f);
+  return 0;
+}
+
 #endif

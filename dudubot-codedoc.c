@@ -28,10 +28,6 @@ int main(int argc, char ** argv) {
 
   if (lin_apply_replaces(src, str_bld_flush(&resp))) return 1;
 
-  FILE * f = fopen(argv[1], "wb");
-  if (!f) return log_error("Failed to open file for writing: %s", argv[1]);
-  for (lin_t * n = src; n; n = n->next) fprintf(f, "%s\n", n->str);
-  fclose(f);
-  return 0;
+  return lin_to_file(src, argv[1]);
 }
 

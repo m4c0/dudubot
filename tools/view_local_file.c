@@ -1,9 +1,4 @@
-#include "../jsn.h"
-#include "../str.h"
-#include "../tll_data.h"
-#include "../utl.h"
-
-#include <stdio.h>
+#include "../tll_impl.h"
 
 static const char * exec(tll_call_t t) {
   const char * path = jsn_str(jsn_find_element(t.json, "path"));

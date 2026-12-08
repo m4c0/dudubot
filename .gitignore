@@ -8,6 +8,7 @@ test-tool
 *.dylib
 *.exe
 *.lib
+*.pch
 *.pdb
 *.so
 *.sqlite

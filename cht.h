@@ -3,7 +3,7 @@
 
 #include "crl.h"
 
-static int cht_loop(const char * session) {
+static inline int cht_loop(const char * session) {
   rdr_reset();
   wrt_reset();
   if (session) msg_save(session);

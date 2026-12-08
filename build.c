@@ -51,7 +51,7 @@ static int run(char ** args) {
 #  define EXE ""
 #  define TOOL_CFLAGS "-DEXPORT=", "-D_GNU_SOURCE"
 #endif
-#define TOOL(X) RUN("clang", "-shared", "-Wall", "-g", "-o", LIB X SO, "tools/"X".c", TOOL_CFLAGS)
+#define TOOL(X) RUN("clang", "-shared", "-Wall", "-g", "-o", LIB X SO, "tools/"X".c", TOOL_CFLAGS, "-include-pch", "tll_impl.pch")
 
 #ifdef _WIN32
 #  define EXE_CFLAGS "-lwinhttp", TOOL_CFLAGS
@@ -60,9 +60,12 @@ static int run(char ** args) {
 #else
 #  define EXE_CFLAGS "-rpath", "$ORIGIN", "-lcurl", "-D_GNU_SOURCE"
 #endif
-#define APP(X) RUN("clang", "-Wall", "-g", "-o", X EXE, X".c", EXE_CFLAGS, getenv("CFLAGS"));
+#define APP(X) RUN("clang", "-Wall", "-g", "-o", X EXE, X".c", EXE_CFLAGS, "-include-pch", "app.pch", getenv("CFLAGS"));
 
 int main() {
+  RUN("clang", "-Wall", "-x", "c-header", "-g", TOOL_CFLAGS, "-o", "app.pch", "cht.h");
+  RUN("clang", "-Wall", "-x", "c-header", "-g", TOOL_CFLAGS, "-o", "tll_impl.pch", "tll_impl.h");
+
   APP("dudubot");
   APP("dudubot-codedoc");
   APP("dudubot-vim");

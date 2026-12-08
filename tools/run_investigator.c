@@ -1,9 +1,4 @@
-#include "../jsn.h"
-#include "../str.h"
-#include "../tll_data.h"
-#include "../utl.h"
-
-#include <stdio.h>
+#include "../tll_impl.h"
 
 #ifdef _WIN32
 #  define popen _popen

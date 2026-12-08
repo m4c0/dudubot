@@ -94,12 +94,14 @@ void lin_to_msg(lin_t * lines, const char * fname) {
 ///
 /// - Lines starting with `///` (after leading spaces) are collected and
 ///   assigned to the start node of the preceding replacement range.
+/// - When `with_delim` is false, the leading `/// ` or `///` marker is
+///   stripped from collected lines; otherwise the lines are kept as-is.
 /// - `REPLACE <from>-<to>` finds the range, keeps the `from` node, and
 ///   unlinks the following lines through `to`, leaking them.
-/// - A pending block is flushed when another `REPLACE` or `END` is seen;
-///   `END` stops processing at that point.
+/// - A pending block is flushed when a non-`///` line is seen; `END`
+///   stops processing at that point.
 /// - Returns 0 on success or a logged error for invalid ranges or syntax.
-int lin_apply_replaces(lin_t * src, char * resp) {
+int lin_apply_replaces(lin_t * src, char * resp, int with_delim) {
   str_bld_t * str = NULL;
   lin_t * node = NULL;
   for (lin_t * n = lin_break(resp); n; n = n->next) {
@@ -107,7 +109,12 @@ int lin_apply_replaces(lin_t * src, char * resp) {
     while (*p && *p == ' ') p++;
     if (0 == strncmp(p, "///", 3)) {
       if (str) str_bld_cat(&str, "\n");
-      str_bld_cat(&str, n->str);
+
+      const char * s = n->str;
+      if (!with_delim) {
+        s += strncmp(s, "/// ", 4) == 0 ? 4 : 3;
+      }
+      str_bld_cat(&str, s);
       continue;
     }
 

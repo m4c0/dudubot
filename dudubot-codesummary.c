@@ -34,9 +34,8 @@ int main(int argc, char ** argv) {
 
   tll_purge();
 
-  if (lin_apply_replaces(src, str_bld_flush(&resp), 1)) return 1;
+  if (lin_apply_replaces(src, str_bld_flush(&resp), 0)) return 1;
 
   return lin_to_file(src, "summary.md");
 }
-
 

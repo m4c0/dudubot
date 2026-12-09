@@ -24,9 +24,15 @@ static void lin_append(lin_t ** h, lin_t ** t, int n, const char * str) {
 
 /// Splits `str` in place at newline characters and returns a linked list of
 /// numbered line copies; a trailing newline does not add an empty final line.
+/// An empty input yields a single empty line numbered 1.
 lin_t * lin_break(char * str) {
   lin_t * head = NULL;
   lin_t * tail = NULL;
+
+  if (!*str) {
+    lin_append(&head, &tail, 1, "");
+    return head;
+  }
 
   int line = 1;
   char * cur = str;
@@ -50,6 +56,11 @@ lin_t * lin_from_file(const char * fname) {
 
   char * src = str_bld_flush(&str);
   return lin_break(src);
+}
+
+/// Returns the line list for an empty string, a single empty line numbered 1.
+lin_t * lin_empty(void) {
+  return lin_break("");
 }
 
 /// Merges `lines` into a newly allocated string, formatting each entry as

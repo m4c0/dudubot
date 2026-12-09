@@ -70,6 +70,7 @@ int main() {
   APP("dudubot-agentbuilder");
   APP("dudubot-codedoc");
   APP("dudubot-codereview");
+  APP("dudubot-codesummary");
   APP("dudubot-vim");
   APP("test-tool");
 

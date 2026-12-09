@@ -5,6 +5,13 @@ My own LLM bot using C, intended to use with DeepSeek.
 You only need a C compiler (and `libcurl` on Linux). The build script assumes
 `clang` but it should be compatible with GCC and maybe MSVC.
 
+Treat everything as experimental. Everything should work but it was not
+battle-tested.
+
+Also, since the code itself is hand-crafted (and experimental) I took some
+shortcuts, like not managing memory appropriately in all places. This works for
+small sessions but it will likely crash if you ask it to port GTA VI to iPhone.
+
 ## Building and using
 
 Currently, this is source-only. You have to build it manually to use it.

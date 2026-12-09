@@ -13,6 +13,7 @@ cont
      - Do NOT modify or delete block comments (`/* ... */`).
      - Do NOT alter a single character of C code, preprocessor directives, or whitespace outside of the `///` blocks you are updating.
   5. **Documentation Style**: Write clear, concise plain English matching the existing tone and style of the file. Do not enforce or inject formal documentation tags (such as Doxygen `@param` or `@return`) unless they are already present in that specific comment.
+  6. **Substantive Changes Only**: Modify a `///` block only when its current text is factually inaccurate or incomplete with respect to the implementation. Do NOT rewrite a block merely to rephrase it, adjust punctuation, swap parentheses for commas (or vice versa), reorder clauses, or otherwise make purely cosmetic or stylistic changes. When the existing wording is already accurate, leave the block completely untouched—even if you would have worded it differently.
 
   ### Formatting Examples
 
@@ -41,8 +42,9 @@ cont
   /// Another updated block.
   END
 
-  - If no `///` comments need changes, output only:
+  - If no `///` comments require substantive changes—for example, when the only possible edits would be cosmetic—output only:
 
   END
 .
+
 

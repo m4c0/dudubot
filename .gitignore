@@ -1,10 +1,9 @@
 build
 dudubot
-dudubot-agentbuilder
-dudubot-codedoc
-dudubot-codereview
-dudubot-vim
+dudubot-*
 test-tool
+!*.c
+
 *.a
 *.dll
 *.dSYM

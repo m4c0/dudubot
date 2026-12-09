@@ -195,38 +195,53 @@ int msg_load(const char * name) {
   return 0;
 }
 
-int msg_load_p(const char * name) {
-  char buffer[PATH_MAX];
-  str_bld_t * chat = NULL;
+static const char * msg_exe_path(void) {
+  static const char * path = NULL;
+  if (path) return path;
+
+  str_bld_t * str = NULL;
+
+  char buffer[PATH_MAX] = {0};
 
 #if _WIN32
   DWORD len = GetModuleFileNameA(NULL, buffer, PATH_MAX);
   if (len > 0 && len < MAX_PATH) {
     for (int i = 0; i < len; i++) if (buffer[i] == '\\') buffer[i] = '/';
-    str_bld_cat(&chat, buffer);
+    str_bld_cat(&str, buffer);
   }
 #elif __APPLE__
   char tmp_path[PATH_MAX];
   int tmp_psize = PATH_MAX;
   if (_NSGetExecutablePath(tmp_path, &tmp_psize) == 0) {
-    if (realpath(tmp_path, buffer)) {
-      str_bld_cat(&chat, buffer);
-    }
+    if (realpath(tmp_path, buffer)) str_bld_cat(&str, buffer);
   }
 #else
   ssize_t len = readlink("/proc/self/exe", buffer, PATH_MAX);
   if (len > 0 && len < MAX_PATH) {
     buffer[len] = 0;
-    str_bld_cat(&chat, buffer);
+    str_bld_cat(&str, buffer);
   }
 #endif
-  if (!chat) return log_error("Failed to get executable path");
 
-  char * p = strrchr(chat->str, '/');
+  if (!str) return NULL;
+
+  char * p = strrchr(str->str, '/');
   if (p) {
     *p = 0;
-    chat->len = p - chat->str;
+    str->len = p - str->str;
   }
+
+  path = str_bld_flush(&str);
+  return path;
+}
+
+int msg_load_p(const char * name) {
+  const char * path = msg_exe_path();
+  if (!path) return log_error("Failed to get executable path");
+
+  str_bld_t * chat = NULL;
+
+  str_bld_cat(&chat, path);
   str_bld_cat(&chat, "/chats/");
   str_bld_cat(&chat, name);
 

@@ -16,14 +16,17 @@ void enc_sb_cat_kv_comma(const char * k, const char * v) { jse_cat_kv_comma(&enc
 
 const char * enc_model;
 const char * enc_tokens;
+const char * enc_reasoning;
 const char * enc_reset() {
   jse_reset(&enc, 1024000);
 
   if (!enc_model) enc_model = utl_env("DUDUBOT_MODEL", "deepseek-v4-flash");
   if (!enc_tokens) enc_tokens = utl_env("DUDUBOT_MAX_TOKENS", "10240");
+  if (!enc_reasoning) enc_reasoning = utl_env("DUDUBOT_REASONING", "high");
 
   enc_sb_cat("{");
   enc_sb_cat_kv_comma("model", enc_model);
+  enc_sb_cat_kv_comma("reasoning_effort", enc_reasoning);
   enc_sb_cat_k("stream");     enc_sb_cat("true");     enc_sb_cat(",");
   enc_sb_cat_k("max_tokens"); enc_sb_cat(enc_tokens); enc_sb_cat(",");
   enc_sb_cat_k("tools");

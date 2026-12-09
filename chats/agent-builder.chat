@@ -55,13 +55,3 @@ cont
   END
 .
 
-role user
-cont
-  #
-.
-
-role user
-cont
-  Create an agent capable of reviewing source code. Answers should be short.
-  Consider the same input format as your own system prompt
-.

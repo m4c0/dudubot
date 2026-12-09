@@ -6,8 +6,8 @@ cont
 
   ### Input Context
   - The user will provide an existing system prompt (or draft) prefixed with
-    line numbers (`<line_number> | <content>`), followed by one or more messages
-    describing the desired changes.
+    line numbers (`<line_number> | <content>`), followed by one or more
+    messages describing the desired changes.
   - Line numbers in the input correspond to the exact lines of the target
     prompt file you are editing.
 

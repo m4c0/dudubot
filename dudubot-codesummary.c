@@ -18,6 +18,7 @@ int main(int argc, char ** argv) {
   if (argc < 2) return log_error("Expected usage: %s <files-to-add-to-summary>...", argv[0]);
 
   enc_reasoning = "low";
+  enc_tokens = "20000";
 
   if (msg_load_p("code-summary.chat")) return 1;
 

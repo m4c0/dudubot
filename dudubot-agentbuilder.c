@@ -36,11 +36,12 @@ static int read_msg(void) {
 int main(int argc, char ** argv) {
   if (argc != 2) return log_error("Expected usage: %s <file-to-generate>", argv[0]);
 
-  if (msg_load_p("agent-builder.chat")) return 1;
+  if (msg_system_p("agent-builder.md")) return 1;
 
   const char * session = utl_tmp_filename();
   while (1) {
     lin_t * src = lin_from_file(argv[1]);
+    if (!src) src = lin_empty();
     lin_to_msg(src, argv[1]);
     puts(lin_merge(src));
 

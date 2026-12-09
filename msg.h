@@ -249,4 +249,19 @@ int msg_load_p(const char * name) {
   return 0;
 }
 
+int msg_system_p(const char * name) {
+  const char * path = msg_exe_path();
+  if (!path) return log_error("Failed to get executable path");
+
+  str_bld_t * file = NULL;
+  str_bld_cat(&file, path);
+  str_bld_cat(&file, "/prompts/");
+  str_bld_cat(&file, name);
+
+  str_bld_t * md = NULL;
+  str_bld_slurp(&md, str_bld_flush(&file));
+  msg_alloc_system(str_bld_flush(&md));
+  return 0;
+}
+
 #endif

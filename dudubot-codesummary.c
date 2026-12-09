@@ -17,6 +17,8 @@ void wrt_log_reas(const char * str) {
 int main(int argc, char ** argv) {
   if (argc < 2) return log_error("Expected usage: %s <files-to-add-to-summary>...", argv[0]);
 
+  enc_reasoning = "low";
+
   if (msg_load_p("code-summary.chat")) return 1;
 
   lin_t * src = lin_from_file("summary.md");

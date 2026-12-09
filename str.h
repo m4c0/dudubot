@@ -68,9 +68,12 @@ int str_bld_slurp(str_bld_t ** t, const char * file) {
 
   FILE * ff = fopen(file, "rb");
   if (!ff) return (fprintf(stderr, "invalid file: %s\n", file), 1);
-  while (fgets(buf, sizeof(buf), ff)) {
-    str_bld_cat(t, buf);
-  }
+
+  while (fgets(buf, sizeof(buf), ff)) str_bld_cat(t, buf);
+
+  // Ensures empty string for existing, empty files
+  if (!*t) str_bld_cat(t, "");
+
   fclose(ff);
   return 0;
 }

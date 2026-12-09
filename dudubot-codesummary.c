@@ -22,6 +22,7 @@ int main(int argc, char ** argv) {
   if (msg_load_p("code-summary.chat")) return 1;
 
   lin_t * src = lin_from_file("summary.md");
+  if (!src) src = lin_empty();
   lin_to_msg(src, "summary.md");
 
   for (int i = 1; i < argc; i++) {

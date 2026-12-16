@@ -101,6 +101,47 @@ int msg_save(const char * name) {
   fclose(f);
   return 0;
 }
+
+static const char * msg_exe_path(void) {
+  static const char * path = NULL;
+  if (path) return path;
+
+  str_bld_t * str = NULL;
+
+  char buffer[PATH_MAX] = {0};
+
+#if _WIN32
+  DWORD len = GetModuleFileNameA(NULL, buffer, PATH_MAX);
+  if (len > 0 && len < MAX_PATH) {
+    for (int i = 0; i < len; i++) if (buffer[i] == '\\') buffer[i] = '/';
+    str_bld_cat(&str, buffer);
+  }
+#elif __APPLE__
+  char tmp_path[PATH_MAX];
+  int tmp_psize = PATH_MAX;
+  if (_NSGetExecutablePath(tmp_path, &tmp_psize) == 0) {
+    if (realpath(tmp_path, buffer)) str_bld_cat(&str, buffer);
+  }
+#else
+  ssize_t len = readlink("/proc/self/exe", buffer, PATH_MAX);
+  if (len > 0 && len < MAX_PATH) {
+    buffer[len] = 0;
+    str_bld_cat(&str, buffer);
+  }
+#endif
+
+  if (!str) return NULL;
+
+  char * p = strrchr(str->str, '/');
+  if (p) {
+    *p = 0;
+    str->len = p - str->str;
+  }
+
+  path = str_bld_flush(&str);
+  return path;
+}
+
 static char msg_buf[102400];
 int msg_load_file(FILE * f) {
   char * buf = msg_buf;
@@ -207,46 +248,6 @@ int msg_load(const char * name) {
   assert(f);
   if (msg_load_file(f)) return 1;
   return 0;
-}
-
-static const char * msg_exe_path(void) {
-  static const char * path = NULL;
-  if (path) return path;
-
-  str_bld_t * str = NULL;
-
-  char buffer[PATH_MAX] = {0};
-
-#if _WIN32
-  DWORD len = GetModuleFileNameA(NULL, buffer, PATH_MAX);
-  if (len > 0 && len < MAX_PATH) {
-    for (int i = 0; i < len; i++) if (buffer[i] == '\\') buffer[i] = '/';
-    str_bld_cat(&str, buffer);
-  }
-#elif __APPLE__
-  char tmp_path[PATH_MAX];
-  int tmp_psize = PATH_MAX;
-  if (_NSGetExecutablePath(tmp_path, &tmp_psize) == 0) {
-    if (realpath(tmp_path, buffer)) str_bld_cat(&str, buffer);
-  }
-#else
-  ssize_t len = readlink("/proc/self/exe", buffer, PATH_MAX);
-  if (len > 0 && len < MAX_PATH) {
-    buffer[len] = 0;
-    str_bld_cat(&str, buffer);
-  }
-#endif
-
-  if (!str) return NULL;
-
-  char * p = strrchr(str->str, '/');
-  if (p) {
-    *p = 0;
-    str->len = p - str->str;
-  }
-
-  path = str_bld_flush(&str);
-  return path;
 }
 
 int msg_load_p(const char * name) {

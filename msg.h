@@ -130,6 +130,17 @@ int msg_load_file(FILE * f) {
     if (strncmp(buf, "name ", 5) == 0) { assert(!tgt); m->name = strdup(buf + 5); continue; }
     if (strncmp(buf, "fini ", 5) == 0) { assert(!tgt); m->fini = strdup(buf + 5); continue; }
 
+    if (strncmp(buf, "cont ", 5) == 0) {
+      assert(!tgt);
+
+      str_bld_t * str = NULL;
+      if (m->cont) str_bld_cat(&str, m->cont);
+      
+      str_bld_slurp(&str, buf + 5);
+
+      m->cont = str_bld_flush(&str);
+      continue;
+    }
     if (strncmp(buf, "file ", 5) == 0) {
       assert(!tgt);
 

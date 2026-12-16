@@ -42,7 +42,7 @@ int main(int argc, char ** argv) {
   while (1) {
     lin_t * src = lin_from_file(argv[1]);
     if (!src) src = lin_empty();
-    lin_to_msg(src, argv[1]);
+    msg_alloc_user(lin_to_str(src, argv[1]));
     puts(lin_merge(src));
 
     if (read_msg()) return 0;

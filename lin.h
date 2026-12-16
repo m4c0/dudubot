@@ -1,7 +1,6 @@
 #ifndef LIN_H
 #define LIN_H
 
-#include "msg.h"
 #include "str.h"
 
 typedef struct lin_s {
@@ -79,12 +78,8 @@ char * lin_merge(lin_t * lines) {
   return str_bld_flush(&str);
 }
 
-/// Formats `lines` into a `user` message, optionally prefixed with a
-/// `Filename: <fname>` header.
 ///
-/// - Each line is rendered as `N | text` followed by a newline.
-/// - The allocated message is not returned.
-void lin_to_msg(lin_t * lines, const char * fname) {
+char * lin_to_str(lin_t * lines, const char * fname) {
   str_bld_t * str = NULL;
 
   if (fname) {
@@ -95,9 +90,7 @@ void lin_to_msg(lin_t * lines, const char * fname) {
 
   str_bld_cat(&str, lin_merge(lines));
 
-  msg_t * m = msg_alloc();
-  m->role = strdup("user");
-  m->cont = str_bld_flush(&str);
+  return str_bld_flush(&str);
 }
 
 /// Applies documentation replacements from `resp` to `src` by parsing
@@ -150,6 +143,13 @@ int lin_apply_replaces(lin_t * src, char * resp, int with_delim) {
   }
 
   return 0;
+}
+
+///
+char * lin_str_from_file(const char * fname) {
+  // TODO: release nodes
+  lin_t * src = lin_from_file(fname);
+  return lin_to_str(src, fname);
 }
 
 /// Writes each line in `src` to `fname`, followed by a newline, returning 0

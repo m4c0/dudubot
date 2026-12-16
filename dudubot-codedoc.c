@@ -20,7 +20,7 @@ int main(int argc, char ** argv) {
   if (msg_load_p("code-docs.chat")) return 1;
 
   lin_t * src = lin_from_file(argv[1]);
-  lin_to_msg(src, argv[1]);
+  msg_alloc_user(lin_to_str(src, argv[1]));
 
   cht_loop(utl_tmp_filename());
 

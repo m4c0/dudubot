@@ -1,6 +1,7 @@
 #ifndef MSG_H
 #define MSG_H
 
+#include "lin.h"
 #include "log.h"
 #include "str.h"
 #include "tll.h"
@@ -134,8 +135,10 @@ int msg_load_file(FILE * f) {
 
       str_bld_t * str = NULL;
       if (m->cont) str_bld_cat(&str, m->cont);
-
-      if (str_bld_slurp(&str, buf + 5)) return 1;
+      
+      char * file = lin_str_from_file(buf + 5);
+      if (!file) return 1;
+      str_bld_cat(&str, file);
 
       m->cont = str_bld_flush(&str);
       continue;

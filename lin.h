@@ -1,6 +1,7 @@
 #ifndef LIN_H
 #define LIN_H
 
+#include "log.h"
 #include "str.h"
 
 typedef struct lin_s {

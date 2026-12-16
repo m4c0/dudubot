@@ -36,7 +36,7 @@ static int read_msg(void) {
 int main(int argc, char ** argv) {
   if (argc != 2) return log_error("Expected usage: %s <file-to-generate>", argv[0]);
 
-  if (msg_system_p("agent-builder.md")) return 1;
+  if (msg_alloc_system_from_file("@prompts/agent-builder.md")) return 1;
 
   const char * session = utl_tmp_filename();
   while (1) {

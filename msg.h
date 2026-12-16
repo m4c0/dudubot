@@ -254,23 +254,20 @@ int msg_load_file(FILE * f) {
 }
 
 int msg_load(const char * name) {
-  FILE * f = fopen(msg_resolve_file(name), "rb"); 
+  const char * fname = msg_resolve_file(name);
+  if (!fname) return log_error("Failed to resolve path: %s", name);
+  FILE * f = fopen(fname, "rb"); 
   assert(f);
   if (msg_load_file(f)) return 1;
   return 0;
 }
 
-int msg_system_p(const char * name) {
-  const char * path = msg_exe_path();
-  if (!path) return log_error("Failed to get executable path");
-
-  str_bld_t * file = NULL;
-  str_bld_cat(&file, path);
-  str_bld_cat(&file, "/prompts/");
-  str_bld_cat(&file, name);
+int msg_alloc_system_from_file(const char * name) {
+  const char * fname = msg_resolve_file(name);
+  if (!fname) return log_error("Failed to resolve path: %s", name);
 
   str_bld_t * md = NULL;
-  str_bld_slurp(&md, str_bld_flush(&file));
+  str_bld_slurp(&md, fname);
   msg_alloc_system(str_bld_flush(&md));
   return 0;
 }

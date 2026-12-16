@@ -17,7 +17,7 @@ void wrt_log_reas(const char * str) {
 int main(int argc, char ** argv) {
   if (argc != 2) return log_error("Expected usage: %s <file-to-document>", argv[0]);
 
-  if (msg_load_p("code-docs.chat")) return 1;
+  if (msg_load("@chats/code-docs.chat")) return 1;
 
   lin_t * src = lin_from_file(argv[1]);
   msg_alloc_user(lin_to_str(src, argv[1]));

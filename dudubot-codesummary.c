@@ -20,7 +20,7 @@ int main(int argc, char ** argv) {
   enc_reasoning = "low";
   enc_tokens = "20000";
 
-  if (msg_load_p("code-summary.chat")) return 1;
+  if (msg_load("@chats/code-summary.chat")) return 1;
 
   lin_t * src = lin_from_file("summary.md");
   if (!src) src = lin_empty();

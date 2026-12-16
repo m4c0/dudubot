@@ -10,7 +10,7 @@ void wrt_log_reas(const char * str) {}
 int main(int argc, char ** argv) {
   if (argc != 2) return log_error("Expected usage: %s <file-to-review>", argv[0]);
 
-  if (msg_load_p("code-review.chat")) return 1;
+  if (msg_load("@chats/code-review.chat")) return 1;
 
   msg_alloc_user(lin_str_from_file(argv[1]));
 

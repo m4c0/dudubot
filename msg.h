@@ -141,6 +141,16 @@ static const char * msg_exe_path(void) {
   path = str_bld_flush(&str);
   return path;
 }
+static const char * msg_resolve_file(const char * f) {
+  if (0 == strncmp(f, "@chats/", 7) || 0 == strncmp(f, "@prompts/", 9)) {
+    str_bld_t * str = NULL;
+    str_bld_cat(&str, msg_exe_path());
+    str_bld_cat(&str, "/");
+    str_bld_cat(&str, f + 1);
+    return str_bld_flush(&str);
+  }
+  return f;
+}
 
 static char msg_buf[102400];
 int msg_load_file(FILE * f) {
@@ -244,23 +254,9 @@ int msg_load_file(FILE * f) {
 }
 
 int msg_load(const char * name) {
-  FILE * f = fopen(name, "rb"); 
+  FILE * f = fopen(msg_resolve_file(name), "rb"); 
   assert(f);
   if (msg_load_file(f)) return 1;
-  return 0;
-}
-
-int msg_load_p(const char * name) {
-  const char * path = msg_exe_path();
-  if (!path) return log_error("Failed to get executable path");
-
-  str_bld_t * chat = NULL;
-
-  str_bld_cat(&chat, path);
-  str_bld_cat(&chat, "/chats/");
-  str_bld_cat(&chat, name);
-
-  msg_load(str_bld_flush(&chat));
   return 0;
 }
 

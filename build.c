@@ -68,6 +68,7 @@ int main() {
 
   APP("dudubot");
   APP("dudubot-agentbuilder");
+  APP("dudubot-brainstorm");
   APP("dudubot-codedoc");
   APP("dudubot-codereview");
   APP("dudubot-codesummary");

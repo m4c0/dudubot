@@ -187,7 +187,7 @@ int msg_load_file(FILE * f) {
       str_bld_t * str = NULL;
       if (m->cont) str_bld_cat(&str, m->cont);
       
-      str_bld_slurp(&str, buf + 5);
+      str_bld_slurp(&str, msg_resolve_file(buf + 5));
 
       m->cont = str_bld_flush(&str);
       continue;

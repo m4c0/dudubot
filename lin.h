@@ -79,7 +79,8 @@ char * lin_merge(lin_t * lines) {
   return str_bld_flush(&str);
 }
 
-///
+/// Builds a string from `lines`: if `fname` is non-NULL, prepends a
+/// `Filename: <fname>` header line, then appends the output of `lin_merge`.
 char * lin_to_str(lin_t * lines, const char * fname) {
   str_bld_t * str = NULL;
 
@@ -146,7 +147,8 @@ int lin_apply_replaces(lin_t * src, char * resp, int with_delim) {
   return 0;
 }
 
-///
+/// Reads `fname` and returns its lines as a string, prefixed with a
+/// `Filename: <fname>` header, or NULL if the file cannot be read.
 char * lin_str_from_file(const char * fname) {
   // TODO: release nodes
   lin_t * src = lin_from_file(fname);

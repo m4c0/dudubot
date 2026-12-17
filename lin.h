@@ -150,6 +150,7 @@ int lin_apply_replaces(lin_t * src, char * resp, int with_delim) {
 char * lin_str_from_file(const char * fname) {
   // TODO: release nodes
   lin_t * src = lin_from_file(fname);
+  if (!src) return NULL;
   return lin_to_str(src, fname);
 }
 
